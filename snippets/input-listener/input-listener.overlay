@@ -1,4 +1,13 @@
 &pointing_listener {
     status = "okay";
     device = <&pointing_device>;
+
+    scroller {
+        layers = <3>;
+        input-processors = <
+            &zip_xy_to_scroll_mapper
+            &zip_scroll_scaler 3 10
+            &zip_scroll_transform INPUT_TRANSFORM_Y_INVERT
+        >;
+    };
 };
