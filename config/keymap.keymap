@@ -18,6 +18,10 @@
     };
 };
 
+#if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+#include <behaviors/hires_dial.dtsi>
+#endif
+
 / {
     combos {
         compatible = "zmk,combos";
@@ -39,6 +43,11 @@
 &none    &kp A      &kp T      &kp N           &kp S      &kp W        &none                     &none                   &kp M         &kp H   &kp E       &kp I        &kp O        &none
 &none    &kp DEL    &kp Z      &kp L           &kp G      &kp J        &kp ESCAPE                &kp TAB                 &kp F         &kp V   &kp COMMA   &kp PERIOD   &kp ENTER    &none
 &none    &mo 4      &kp LCTRL  &kp LEFT_WIN   &kp LALT   &lt 1 BSPC   &mt RCTRL LANGUAGE_2      &mt RSHIFT LANGUAGE_1   &lt 2 SPACE   &none   &none       &trans       &mo 3        &none
+#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
+&msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
+#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+&mkp MCLK
+#endif
             >;
         };
 
@@ -49,6 +58,11 @@
 &none  &kp MINUS     &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp EQUAL     &none               &none   &kp TAB   &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp UP_ARROW      &none
 &none  &kp NUMBER_0  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp SLASH     &trans              &trans  &trans    &trans          &trans          &trans           &trans            &none
 &none  &trans        &trans        &trans        &trans        &trans        &trans              &trans  &trans    &trans          &none           &none            &trans            &none
+#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
+&msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
+#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+&mkp MCLK
+#endif
             >;
         };
 
@@ -59,6 +73,11 @@
 &none   &kp MINUS     &kp HASH        &kp COLON   &kp DOUBLE_QUOTES   &kp EQUAL       &none           &none     &kp GRAVE       &kp LEFT_BRACE    &kp LEFT_PARENTHESIS    &kp LEFT_BRACKET    &kp SEMICOLON  &none
 &none   &kp PERCENT   &kp AMPERSAND   &kp PIPE    &kp EXCLAMATION     &kp SLASH       &trans          &trans    &kp BACKSLASH   &kp UNDERSCORE    &kp LESS_THAN           &kp GREATER_THAN    &kp QUESTION   &none
 &trans  &trans         &trans         &trans      &trans              &trans          &trans          &trans    &kp TAB         &none             &none                   &trans              &trans         &none
+#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
+&msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
+#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+&kp C_MUTE
+#endif
             >;
         };
 
@@ -79,6 +98,11 @@
 &none  &trans  &trans  &trans     &trans     &trans  &none   &none   &trans  &trans         &trans        &trans      &trans  &none
 &none  &trans  &trans  &trans     &trans     &trans  &trans  &trans  &trans  &trans         &trans        &trans      &trans  &none
 &none  &trans  &trans  &trans     &trans     &trans  &trans  &trans  &trans  &none          &none         &trans      &trans  &none
+#if defined(TORABO_TSUKI_LP_KSCAN_4_DIRECTION_SWITCH)
+&msc SCRL_UP &msc SCRL_DOWN &msc SCRL_LEFT &msc SCRL_RIGHT &mkp MCLK
+#elif defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+&hires_dial_radial_controller_button
+#endif
             >;
         };
     };
